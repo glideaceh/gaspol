@@ -180,8 +180,8 @@
 
 //WhatsApp Admin
 (function () {
-    const ADMIN_WA_NUMBER = "action://p/6b33b67e14d7b"; // Ganti dengan nomor WhatsApp Admin (format 62...)
     const ADMIN_APP_LINK = "action://act/admin";
+    const ADMIN_WA_LINK = "action://p/6b33b67e14d7b";
     const APP_NAME = "Gasspol";
 
     // 1. Inject CSS secara otomatis
@@ -339,7 +339,7 @@
                         <span>Respon langsung dari sistem ${APP_NAME}</span>
                     </div>
                 </a>
-                <a href="javascript:void(0)" class="admin-sheet-item item-wa" onclick="openAdminWhatsApp()">
+                <a href="${ADMIN_WA_LINK}" class="admin-sheet-item item-wa" onclick="toggleAdminSheet(false)">
                     <div class="admin-sheet-icon"><i class='bx bxl-whatsapp'></i></div>
                     <div class="admin-sheet-text">
                         <strong>WhatsApp Admin</strong>
@@ -361,7 +361,6 @@
         if (!overlay || !container) return;
 
         if (show) {
-            // Sedikit jeda 1 frame agar animasi slide-up selalu smooth saat pertama kali dibuat
             requestAnimationFrame(() => {
                 overlay.classList.add("show");
                 container.classList.add("show");
@@ -374,13 +373,8 @@
         }
     };
 
-    window.openAdminWhatsApp = function () {
-        window.toggleAdminSheet(false);
-        const msg = `Halo Admin ${APP_NAME}, saya membutuhkan bantuan.`;
-        window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    };
-
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") window.toggleAdminSheet(false);
     });
 })();
+                    
