@@ -178,6 +178,38 @@
     };
 })();
 
+// ==========================================
+        // 2. LOGIKA LEVEL & VOUCHER
+        // ==========================================
+        async function getExpiryFromServer(userId, levelName) {
+            try {
+                const response = await fetch(`${WEB_APP_URL}?userId=${userId}&level=${levelName}`);
+                return await response.text();
+            } catch (e) {
+                let d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString();
+            }
+        }
+
+        function handleVoucherClick(event, levelName, expiryDateStr) {
+            const now = new Date(); const expiryDate = new Date(expiryDateStr);
+            if (now > expiryDate) {
+                event.preventDefault();
+                if(typeof Swiper !== 'undefined' && mainSwiper.autoplay) mainSwiper.autoplay.stop();
+                const timeFormatted = expiryDate.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const dateFormatted = expiryDate.toLocaleDateString('id-ID');
+
+                if(typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: '<span style="color:#e74c3c">Voucher Kadaluarsa!</span>',
+                        html: `Maaf, voucher level <b>${levelName}</b> Anda telah berakhir pada ${dateFormatted} pukul ${timeFormatted}.`,
+                        icon: 'error', confirmButtonText: 'Oke, Mengerti', confirmButtonColor: '#3085d6'
+                    });
+                } else { alert(`Maaf, voucher level ${levelName} Anda telah berakhir.`); }
+                return false;
+            }
+            return true;
+        }
+
 //WhatsApp Admin
 (function () {
     const ADMIN_APP_LINK = "action://act/admin";
